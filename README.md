@@ -4,6 +4,12 @@
 
 **一句话**：把 `.rb` 小模组放进 `Mods/small_mods/`，把大模组放进 `Mods/big_mods/`，重启即可；不用再手改 `Data/` 文件，改版更新后模组也还在。
 
+
+## 下载
+
+- [conapro-modloader-v0.4.0.zip](https://github.com/setbook/BS2-ModLoader/releases/download/v0.4.0/conapro-modloader-v0.4.0.zip) — 加载器完整包（三版源码 + 安装脚本 + bootstrap + 配套模组）
+- [conapro-modloader-mtool.zip](https://github.com/setbook/BS2-ModLoader/releases/download/v0.4.0/conapro-modloader-mtool.zip) — MTool 手机一键包（Game.ini + 引导脚本 + mod_script.rb）
+
 ## 三个版本
 
 | 版本 | 适用环境 | Ruby | 安装方式 |
