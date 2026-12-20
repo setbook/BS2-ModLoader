@@ -39,7 +39,3 @@
 ## 相关仓库
 
 - 杂项（安装说明 / 包）：<https://github.com/setbook/BS2-Misc>
-
-## License
-
-PolyForm Noncommercial License 1.0.0 —— 见 [LICENSE.md](LICENSE.md)。
