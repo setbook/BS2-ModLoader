@@ -1,16 +1,16 @@
-# encoding: utf-8
-# ============================================================
-#  Conapro 单段引导脚本（bootstrap）
-#  由 Game.ini 的 Scripts= 指向本脚本（Data/Scripts_conapro.rvdata2）。
-#  它动态加载游戏真正的 Data/Scripts.rvdata2，再加载 mod_script.rb，
-#  这样改版更新 Scripts.rvdata2 也不会把加载器冲掉。
-# ============================================================
+
+
+
+
+
+
+
 begin
   _conapro_orig = "Data/Scripts.rvdata2"
   _conapro_main = nil
   _conapro_scripts = load_data(_conapro_orig)
 
-  # 让 TDS 的 <Disabled_Scripts> 处理（改 $RGSS_SCRIPTS）作用于我们这份脚本列表
+  
   begin
     $RGSS_SCRIPTS = _conapro_scripts if defined?($RGSS_SCRIPTS)
   rescue Exception

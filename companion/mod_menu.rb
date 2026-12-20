@@ -1,11 +1,11 @@
-# encoding: utf-8
-# ============================================================================
-#  模组菜单（Conapro ModLoader 配套模组）
-#  - 标题界面 Shut Down 上方新增「Mods」栏目
-#  - 模组开/关（small_mods 移目录 / big & flat 加 .disabled 后缀）
-#  - 应用 → 热重启（重新加载模组 + 回到标题，不杀进程）
-#  - 从文件导入 .rb / .zip（游戏内文件浏览器）
-# ============================================================================
+
+
+
+
+
+
+
+
 module ConaproModMenu
   SMALL_ON  = "Mods/small_mods"
   SMALL_OFF = "Mods/small_mods_disabled"
@@ -156,7 +156,7 @@ module ConaproZip
   end
 end
 
-# ---- 标题界面「Mods」 ----
+
 class Window_TitleCommand
   unless method_defined?(:conapro_mods_make_command_list)
     alias conapro_mods_make_command_list make_command_list
@@ -185,7 +185,7 @@ class Scene_Title
   end
 end
 
-# ---- 模组菜单窗口 ----
+
 class Window_ModsCommand < Window_Command
   def initialize
     super(0, 0)
@@ -249,7 +249,7 @@ class Scene_Mods < Scene_MenuBase
   end
 end
 
-# ---- 文件浏览器 ----
+
 class Window_ModImportList < Window_Command
   def initialize(path)
     @path = path

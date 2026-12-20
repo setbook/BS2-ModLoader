@@ -1,11 +1,11 @@
-# encoding: utf-8
-# 联机模组同步（动态版，替代之前对 Scripts.rvdata2 的静态修改）
-#
-# 房主连上后把自己 Mods/small_mods/*/*.rb 与 Mods/*/main.rb 的源码
-# 通过 LanParty 的 LP 帧（新增 "MODS" verb，base64 分块）发给客户端，
-# 客户端收到后 eval，模组就在客户端生效。
-#
-# 需要：房主与客户端都装这个模组（或都装同一份加载器 + 本模组）。
+
+
+
+
+
+
+
+
 module ConaproModSync
   VERB = "MODS"
   CHUNK = 7000

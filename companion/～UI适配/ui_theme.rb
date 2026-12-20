@@ -1,8 +1,8 @@
-# encoding: utf-8
-# 改版 UI 适配 v2
-#  - 模组窗口用改版 MenuUI 的窗口皮肤 + 对话框背景（MsgImage）
-#  - 关键修复：不套 MenuUI 的 PatternBitmap 背景
-#    （改版会每 4 帧对 PatternBitmap 窗口 refresh，F8 物品列表上千项会卡死）
+
+
+
+
+
 module ConaproThemeUI
   CLASSES = %w[
     Window_AdminHelp Window_AdminCmd Window_AdminSub

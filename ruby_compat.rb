@@ -1,12 +1,12 @@
-# encoding: utf-8
-# ============================================================
-#  Conapro Ruby 兼容层 (ruby_compat.rb)
-#  优先级最高：在加载器 preload 阶段执行，早于所有游戏脚本。
-#
-#  旧脚本按 Ruby 1.9 / 1.8 写，运行时可能是 Ruby 3.1（mkxp-z）：
-#    3.x → 模拟 1.9 语义；1.9 → 模拟 1.8 语义；1.8 → 原样
-#  某一层打补丁失败时，回退到更旧的语义层（3.1 → 1.9 → 1.8）。
-# ============================================================
+
+
+
+
+
+
+
+
+
 module ConaproRubyCompat
   def self.log(msg)
     begin
@@ -15,9 +15,9 @@ module ConaproRubyCompat
     end
   end
 
-  # ---------- Ruby 3.x：恢复 Ruby 1.9 语义 ----------
+  
   def self.apply_19_semantics
-    # String#split 带块：1.9 忽略块返回数组；3.x 返回原字符串（王耀誓约 bug）
+    
     String.class_eval do
       unless method_defined?(:conapro_split_19)
         alias_method :conapro_split_19, :split
@@ -27,7 +27,7 @@ module ConaproRubyCompat
       end
     end
 
-    # 3.2 起移除的常量/方法
+    
     Object.const_set(:Fixnum, Integer) unless defined?(Fixnum)
     Object.const_set(:Bignum, Integer) unless defined?(Bignum)
     class << File
@@ -49,7 +49,7 @@ module ConaproRubyCompat
     end
   end
 
-  # ---------- Ruby 1.9：补 Ruby 1.8 语义 ----------
+  
   def self.apply_18_semantics
     String.class_eval do
       unless method_defined?(:each)
