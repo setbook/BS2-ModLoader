@@ -1,28 +1,25 @@
 Conapro ModLoader 安装说明（MTool 安卓 / 电脑 / Wine 盖世模拟器）
 
-原理：这些环境都是 mkxp-z（Ruby 3.1），读游戏目录的 mkxp.json。
-     把 mod_script.rb 放进游戏根目录，并在 mkxp.json 的 preloadScript 数组末尾
-     加上 "mod_script.rb"，启动游戏时加载器就会加载 Mods/ 下的模组。
-
-需要文件：
-  mod_script.rb        ← conapro-modloader/ruby31/mod_script.rb（mkxp-z 用这个）
-  模组                 ← 放到 游戏目录/Mods/small_mods/<名字>/<文件>.rb
-
 【电脑 / Wine 盖世模拟器】一键：
-  1. 把 mod_script.rb 和 install_windows.bat / install_windows.ps1 放到游戏根目录
+  1. 把 mod_script.rb（ruby31/mod_script.rb）和 install_windows.bat / install_windows.ps1 放到游戏根目录
   2. 双击 install_windows.bat
-  3. 完成（脚本会自动改 mkxp.json 并建 Mods 目录）
+  3. 完成（脚本会自动改 mkxp.json 的 preloadScript 并建 Mods 目录）
 
-【MTool 安卓】手动：
-  1. 把 mod_script.rb 复制到游戏根目录（和 mkxp.json 同目录）
-  2. 用文本编辑器打开 mkxp.json
-  3. 找到 "preloadScript": [ ... ]，在数组最后一项后面加 , "mod_script.rb"
-     例如：  ... , "ruby_version_patch.rb", "mod_script.rb" ]
-  4. 保存，重启游戏
-  5. 模组放到 游戏目录/Mods/small_mods/<名字>/<文件>.rb
+【MTool 安卓】：
+  MTool 每次启动会重写 mkxp.json，改 preloadScript 会被覆盖。所以走 Game.ini：
+  1. 把 mod_script.rb 复制到游戏根目录
+  2. 把 Scripts_conapro.rvdata2 复制到游戏 Data/ 目录
+  3. 打开 Game.ini，把 Scripts=Data\Scripts.rvdata2 改成 Scripts=Data\Scripts_conapro.rvdata2
+  4. 重启游戏
+  （Scripts_conapro.rvdata2 是引导脚本，运行时再加载真正的 Data/Scripts.rvdata2 和 mod_script.rb）
+
+【原版 RGSS3（Game.exe + RGSS300.dll）】：
+  把 ruby19/mod_script.rb 作为 Scripts.rvdata2 的第一个脚本加载。
+
+【原版 XP / VX（RGSS1/RGSS2）】：
+  把 ruby18/mod_script.rb 作为 Scripts.rvdata2 的第一个脚本加载。
 
 说明：
-  - 同一份 mod_script.rb（ruby31）MTool 和电脑都能用。
-  - 如果游戏本身是原版 RGSS3（Game.exe + RGSS300.dll，不是 mkxp-z），
-    用 conapro-rgss-dll 里的代理 DLL 方案。
-  - 装好后启动游戏，会生成 small_mod_load.log / small_mod_error.log 记录加载结果。
+  - 模组放到 游戏目录/Mods/small_mods/<名字>/<文件>.rb（大模组放 Mods/big_mods/<名字>/）
+  - 装好后启动游戏，会生成 small_mod_load.log / small_mod_error.log 记录加载结果
+  - 加载器日志：Mods/mod_loader.log
