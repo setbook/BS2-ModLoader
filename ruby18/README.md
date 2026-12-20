@@ -1,21 +1,21 @@
 # Conapro ModLoader · Ruby 1.8 版
 
-**给原版 RPG Maker XP / VX（RGSS1 / RGSS2，Ruby 1.8.1）用的。**
+适用于原版 RPG Maker XP / VX（RGSS1 / RGSS2，Ruby 1.8.1）。
 
 ## 安装
 
-把 `mod_script.rb` 作为 `Scripts.rvdata2` 的**第一个脚本**加载。
+将 `mod_script.rb` 作为 `Scripts.rvdata2` 的第一个脚本加载。
 
-## 和别的版本有什么区别
+## 与其它版本的区别
 
-文件顶部**内联了 Ruby 1.8 兼容层**（1.8.1 缺的方法都在这里补上）：
+文件顶部内联了 Ruby 1.8 兼容层（1.8.1 缺少的方法都在这里补上）：
 
 - `String#start_with?` / `end_with?`
 - `Enumerable#count`
 - `Hash#key?`
 - `Dir.exist?`
 
-其余功能和其它版本一致。梗都在这儿了，别拿 1.8 版去跑 3.1 的游戏就行 😄
+其余功能与其它版本一致。
 
 ## 功能 / 日志
 
