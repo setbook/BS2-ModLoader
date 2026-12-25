@@ -1,8 +1,8 @@
 # Conapro ModLoader
 
-给 **BS2改版（BSR）** 用的模组加载器，按 Ruby 版本分为三份自包含脚本。
+给 **黑魂（BS1 / BS2）原版** 用的模组加载器，按 Ruby 版本分为三份自包含脚本。
 
-**一句话**：把 `.rb` 小模组放进 `Mods/small_mods/`，把大模组放进 `Mods/big_mods/`，重启即可；不用再手改 `Data/` 文件，改版更新后模组也还在。
+**一句话**：把 `.rb` 小模组放进 `Mods/small_mods/`，把大模组放进 `Mods/big_mods/`，重启即可；不用再手改 `Data/` 文件，游戏更新后模组也还在。
 
 
 ## 下载
@@ -20,7 +20,7 @@
 
 区别简述：
 
-- `ruby31`：BS2改版 / MTool 使用的版本
+- `ruby31`：MTool 安卓（mkxp-z）使用的版本
 - `ruby19`：原版 VX Ace
 - `ruby18`：原版 XP/VX，文件顶部内联了 Ruby 1.8 兼容层（`String#start_with?` 等 1.8 缺少的方法）
 
@@ -39,8 +39,6 @@
 ## 配套模组（`companion/`）
 
 - `mod_menu.rb` —— 标题界面 **Mods** 菜单（开关模组 / 热重启 / 导入 rb·zip）
-- `联机模组同步/mod_sync.rb` —— 联机时房主把模组发给客户端
-- `～UI适配/ui_theme.rb` —— 模组窗口使用改版 MenuUI 皮肤
 
 ## 相关仓库
 
