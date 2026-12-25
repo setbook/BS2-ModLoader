@@ -958,6 +958,139 @@ begin
         @errors << [name.to_s, e.message]
         log("[error] #{name}: #{e.class}: #{e.message}")
       end
+
+      
+      def mod_meta(dir)
+        h = {}
+        f = File.join(dir, "mod.ini")
+        if File.exist?(f)
+          File.readlines(f).each do |line|
+            line = line.strip
+            next if line.empty? || line.start_with?("#") || line.start_with?(";")
+            k, v = line.split("=", 2)
+            h[k.strip] = v.to_s.strip if k
+          end
+        end
+        h
+      rescue Exception
+        {}
+      end
+
+      def read_ini(path)
+        h = {}
+        if File.exist?(path)
+          File.readlines(path).each do |line|
+            line = line.strip
+            next if line.empty? || line.start_with?("#") || line.start_with?(";")
+            k, v = line.split("=", 2)
+            h[k.strip] = v.to_s.strip if k
+          end
+        end
+        h
+      rescue Exception
+        {}
+      end
+
+      def coerce(type, value)
+        case type.to_s
+        when "bool" then %w[1 true yes on].include?(value.to_s.strip.downcase)
+        when "int" then value.to_i
+        when "float" then value.to_f
+        else value.to_s
+        end
+      end
+
+      def load_settings(dir)
+        schema = File.join(dir, "settings.schema")
+        ini = File.join(dir, "settings.ini")
+        order = []
+        defaults = {}
+        if File.exist?(schema)
+          File.readlines(schema).each do |line|
+            line = line.strip
+            next if line.empty? || line.start_with?("#")
+            parts = line.split("|").map { |x| x.strip }
+            key = parts[0]
+            next if key.nil? || key.empty?
+            type = parts[2].to_s
+            order << [key, type]
+            defaults[key] = coerce(type, parts[3].to_s)
+          end
+        end
+        user = read_ini(ini)
+        vals = {}
+        order.each do |key, type|
+          vals[key] = user.key?(key) ? coerce(type, user[key]) : defaults[key]
+        end
+        user.each { |k, v| vals[k] = v unless vals.key?(k) }
+        vals
+      rescue Exception
+        {}
+      end
+
+      def settings
+        @settings ||= {}
+      end
+
+      def settings=(v)
+        @settings = v
+      end
+
+      def key_code(name)
+        s = name.to_s.strip.upcase
+        return nil if s.empty?
+        s.to_sym
+      end
+
+      def mod_enabled_ids
+        ids = {}
+        Dir.glob("Mods/small_mods/*/mod.ini").each do |f|
+          m = mod_meta(File.dirname(f))
+          ids[m["id"]] = true if m["id"] && m["enabled"].to_s.downcase != "false"
+        end
+        Dir.glob("Mods/*/mod.ini").each do |f|
+          m = mod_meta(File.dirname(f))
+          ids[m["id"]] = true if m["id"] && m["enabled"].to_s.downcase != "false"
+        end
+        ids
+      rescue Exception
+        {}
+      end
+
+      def requirements_ok?(dir)
+        meta = mod_meta(dir)
+        req = meta["requires"].to_s.strip
+        return true if req.empty?
+        ids = mod_enabled_ids
+        missing = req.split(",").map { |x| x.strip }.reject { |x| x.empty? || ids[x] }
+        unless missing.empty?
+          log("[requires] #{File.basename(dir)} 缺少前置: #{missing.join(', ')}")
+          return false
+        end
+        true
+      rescue Exception
+        true
+      end
+
+    end
+    class Hotkey
+      def initialize(key)
+        @key = ModLoader.key_code(key)
+      end
+      def trigger?
+        return false unless @key
+        begin
+          if defined?(::Keyboard) && ::Keyboard.respond_to?(:trigger?)
+            return true if ::Keyboard.trigger?(@key)
+          end
+        rescue Exception
+        end
+        begin
+          Input.trigger?(@key)
+        rescue Exception
+          false
+        end
+      end
     end
   end
 rescue => e
@@ -991,6 +1124,16 @@ begin
       puts "找到小Mod文件: #{mod_files}"
       mod_files.each do |mod_file|
         begin
+          _mdir = File.dirname(mod_file)
+          _meta = ModLoader.mod_meta(_mdir)
+          if _meta["enabled"].to_s.downcase == "false"
+            ModLoader.log("[skip] #{File.basename(mod_file)} (enabled=false)")
+            next
+          end
+          unless ModLoader.requirements_ok?(_mdir)
+            next
+          end
+          ModLoader.settings = ModLoader.load_settings(_mdir)
           content = File.open(mod_file, 'rb') { |f| f.read }
           eval(content, TOPLEVEL_BINDING, mod_file, 1)
           File.open("small_mod_load.log", "a") do |log|
@@ -1022,6 +1165,16 @@ begin
       flat_dirs.each do |d|
         name = File.basename(d.chomp('/'))
         begin
+          _mdir = d.chomp('/')
+          _meta = (ModLoader.mod_meta(_mdir) rescue {})
+          if _meta["enabled"].to_s.downcase == "false"
+            ModLoader.log("[skip] #{name} (enabled=false)") if defined?(ModLoader)
+            next
+          end
+          if defined?(ModLoader) && ModLoader.respond_to?(:requirements_ok?) && !ModLoader.requirements_ok?(_mdir)
+            next
+          end
+          ModLoader.settings = ModLoader.load_settings(_mdir) if defined?(ModLoader) && ModLoader.respond_to?(:load_settings)
           code = File.open(File.join(d, "main.rb"), "rb") { |f| f.read }
           eval(code, TOPLEVEL_BINDING, "Mods/#{name}/main.rb", 1)
           ModLoader.record_load(name) if defined?(ModLoader)
